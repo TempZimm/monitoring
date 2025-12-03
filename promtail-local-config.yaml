@@ -11,14 +11,14 @@ clients:
     tenant_id: tenant1
 
 scrape_configs:
-  - job_name: docker_logs 
+  - job_name: docker_logs
     docker_sd_configs:
       - host: unix:///var/run/docker.sock
         refresh_interval: 5s
     relabel_configs:
-      - source_labels: ['__meta_docker_container_name']
-        regex: '/(.*)'
-        target_label: 'container'
+      - source_labels: ["__meta_docker_container_name"]
+        regex: "/(.*)"
+        target_label: "container"
 
   - job_name: nginx_access_today
     static_configs:
@@ -27,7 +27,7 @@ scrape_configs:
         labels:
           job: nginx_access_today
           __path__: /var/log/nginx/access.log
-  
+
   - job_name: nginx_access_old
     static_configs:
       - targets:
@@ -59,3 +59,11 @@ scrape_configs:
         labels:
           job: dx_backend_log
           __path__: /var/log/dx_backend.log
+
+  - job_name: dx_client_log
+    static_configs:
+      - targets:
+          - localhost
+        labels:
+          job: dx_client_log
+          __path__: /var/log/dx_client.log

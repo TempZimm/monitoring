@@ -51,7 +51,7 @@
             "uid": "P8E80F9AEF21F6940"
           },
           "editorMode": "builder",
-          "expr": "{container=\"dx-dev\"}",
+          "expr": "{job=\"dx_client_log\"}",
           "queryType": "range",
           "refId": "A"
         }

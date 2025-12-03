@@ -44,6 +44,9 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
       - /var/log/nginx:/var/log/nginx
       - ../dx.backend/logging/dx_backend.log:/var/log/dx_backend.log
+      - ../dx.server/logging/dx_client.log:/var/log/dx_client.log
+
+      
     command: -config.file=/etc/promtail/config.yaml
     depends_on:
       - gateway
