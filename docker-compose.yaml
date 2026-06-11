@@ -43,6 +43,8 @@ services:
       - ./promtail-local-config.yaml:/etc/promtail/config.yaml
       - /var/run/docker.sock:/var/run/docker.sock
       - /var/log/nginx:/var/log/nginx
+      - ${AIDA_FRONTEND_LOG}:/var/log/aida_frontend.log
+      - ${AIDA_BACKEND_LOG}:/var/log/aida_backend.log
     command: -config.file=/etc/promtail/config.yaml
     depends_on:
       - gateway
